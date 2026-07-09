@@ -1,0 +1,5 @@
+relationship 93eade53-789b-42ba-8627-0e5709fb2b49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: WHO-COVID-19-global-data.Date_reported
+	toColumn: LocalDateTable_2e299610-e3ce-4db8-8c6a-3adfe77020fb.Date
+

@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-SG
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["WHO-COVID-19-global-data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table WHO-COVID-19-global-data
+ref table DateTableTemplate_f39f0b50-529c-4214-acb5-d375039fafd4
+ref table LocalDateTable_2e299610-e3ce-4db8-8c6a-3adfe77020fb
+
+ref cultureInfo en-US
+

@@ -1,0 +1,91 @@
+table WHO-COVID-19-global-data
+	lineageTag: 75aca423-b613-4e22-9f4c-6b99412c8254
+
+	column Date_reported
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 799af347-52bc-4d75-bee7-c10ba0a6b182
+		summarizeBy: none
+		sourceColumn: Date_reported
+
+		variation Variation
+			isDefault
+			relationship: 93eade53-789b-42ba-8627-0e5709fb2b49
+			defaultHierarchy: LocalDateTable_2e299610-e3ce-4db8-8c6a-3adfe77020fb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Country_code
+		dataType: string
+		lineageTag: 4b7e8af0-f3e3-4f90-8123-159ad5639cd3
+		summarizeBy: none
+		sourceColumn: Country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 36a7d735-1824-49fc-95b0-e6352377515f
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column WHO_region
+		dataType: string
+		lineageTag: 00d289f4-ca91-43be-956b-68002612bbc2
+		summarizeBy: none
+		sourceColumn: WHO_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column New_cases
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b4e6836-e95b-431a-b08a-05ff83fd0494
+		summarizeBy: sum
+		sourceColumn: New_cases
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cumulative_cases
+		dataType: int64
+		formatString: 0
+		lineageTag: e9a1703a-54a0-4c69-8f35-16371c5b6eee
+		summarizeBy: sum
+		sourceColumn: Cumulative_cases
+
+		annotation SummarizationSetBy = Automatic
+
+	column New_deaths
+		dataType: int64
+		formatString: 0
+		lineageTag: b782c6e9-c28b-48a6-802e-a6e30bd43a80
+		summarizeBy: sum
+		sourceColumn: New_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cumulative_deaths
+		dataType: int64
+		formatString: 0
+		lineageTag: 0224aa27-f414-447e-90d5-264049e196bf
+		summarizeBy: sum
+		sourceColumn: Cumulative_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WHO-COVID-19-global-data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Repository\covid19\WHO-COVID-19-global-data.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date_reported", type date}, {"Country_code", type text}, {"Country", type text}, {"WHO_region", type text}, {"New_cases", Int64.Type}, {"Cumulative_cases", Int64.Type}, {"New_deaths", Int64.Type}, {"Cumulative_deaths", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

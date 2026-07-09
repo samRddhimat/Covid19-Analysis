@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "fdd2446563ad8c0d277a",
+  "position": {
+    "x": 0,
+    "y": 164.41071304989737,
+    "z": 0,
+    "height": 555.594823409998,
+    "width": 1279.37991649173,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WHO-COVID-19-global-data"
+                    }
+                  },
+                  "Property": "Date_reported"
+                }
+              },
+              "queryRef": "WHO-COVID-19-global-data.Date_reported",
+              "nativeQueryRef": "Date",
+              "active": true,
+              "displayName": "Date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "WHO-COVID-19-global-data"
+                        }
+                      },
+                      "Property": "New_cases"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(WHO-COVID-19-global-data.New_cases)",
+              "nativeQueryRef": "Cases",
+              "displayName": "Cases"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "WHO-COVID-19-global-data"
+                        }
+                      },
+                      "Property": "New_deaths"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(WHO-COVID-19-global-data.New_deaths)",
+              "nativeQueryRef": "Deaths",
+              "displayName": "Deaths"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "WHO-COVID-19-global-data"
+                  }
+                },
+                "Property": "Date_reported"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1ce873174fdec80d8ec5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "WHO-COVID-19-global-data"
+              }
+            },
+            "Property": "Date_reported"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "719e92df44024019d5d5",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "WHO-COVID-19-global-data"
+                  }
+                },
+                "Property": "New_cases"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "18ef64c784658d35338b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "WHO-COVID-19-global-data"
+                  }
+                },
+                "Property": "New_deaths"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

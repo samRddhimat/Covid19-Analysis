@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "c80bc2c0d5d032506d1a",
+  "position": {
+    "x": 852.29001822418059,
+    "y": 119.0560335878567,
+    "z": 1,
+    "height": 336.38053934346817,
+    "width": 427.08989826754947,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "pieChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WHO-COVID-19-global-data"
+                    }
+                  },
+                  "Property": "WHO_region"
+                }
+              },
+              "queryRef": "WHO-COVID-19-global-data.WHO_region",
+              "nativeQueryRef": "WHO_region",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "WHO-COVID-19-global-data"
+                        }
+                      },
+                      "Property": "New_cases"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(WHO-COVID-19-global-data.New_cases)",
+              "nativeQueryRef": "Cases",
+              "displayName": "Cases"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "WHO-COVID-19-global-data"
+                      }
+                    },
+                    "Property": "New_cases"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dd618502560e25b2cf83",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "WHO-COVID-19-global-data"
+              }
+            },
+            "Property": "WHO_region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a3f1b92ec73e0e51538a",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "WHO-COVID-19-global-data"
+                  }
+                },
+                "Property": "New_cases"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
